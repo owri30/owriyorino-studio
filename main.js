@@ -15,6 +15,29 @@
     try { localStorage.setItem("studio-lang", lang); } catch (e) {}
   });
 
+  // ひらいた ときは いつも いちばん 上から。
+  // ・ブラウザが 前に 見ていた 位置へ もどすのを とめる
+  // ・URL に #sns などが のこって いたら けして、上へ
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener("load", function () { window.scrollTo(0, 0); });
+  }
+
+  // のれん（ページ内の リンク）は URL に # を のこさず、なめらかに うごく
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var href = link.getAttribute("href");
+      if (!href || href.charAt(0) !== "#" || href.length < 2) return; // メールの リンク などは そのまま
+      var target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
+
   // メールアドレスは ここで 組み立てる（ページの 文字から 自動で 集められにくく する）
   var user = "senjumonogatari", host = "gmail.com";
   var a = document.getElementById("mail-link");

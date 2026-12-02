@@ -14,7 +14,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* なめらかな スクロールは のれんを おした とき だけ（main.js）。ページ全体には かけない
+   （ひらいた とき ブラウザが 前の 位置や #sns へ もどす うごきまで アニメに なるため） */
 body {
   margin: 0;
   font-family: var(--px);
