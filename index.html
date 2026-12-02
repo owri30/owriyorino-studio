@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwriYorino's Digital Studio</title>
+<meta name="description" content="OwriYorino's Digital Studio — ドット絵のゲームをつくる小さなスタジオ。第一弾『千住物語』制作中。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OwriYorino's Digital Studio">
+<meta property="og:description" content="ドット絵のゲームをつくる小さなスタジオ。第一弾 ローグライトRPG『千住物語』制作中。">
+<!-- og:image は https:// からの絶対URL（X は相対パスだと絵が出ない） -->
+<meta property="og:url" content="https://owri30.github.io/owriyorino-studio/">
+<meta property="og:image" content="https://owri30.github.io/owriyorino-studio/img/studio-ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@senjumonogatari">
+<link rel="icon" type="image/png" sizes="32x32" href="img/studio-mark-32.png">
+<link rel="apple-touch-icon" href="img/studio-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 看板（ヘッダー） ============ -->
+<header class="hero">
+  <div class="sky" aria-hidden="true">
+    <span class="star" style="left:8%;top:14%"></span><span class="star" style="left:22%;top:8%"></span>
+    <span class="star" style="left:41%;top:18%"></span><span class="star" style="left:63%;top:6%"></span>
+    <span class="star" style="left:78%;top:16%"></span><span class="star" style="left:91%;top:9%"></span>
+    <span class="sun"></span>
+  </div>
+
+  <button class="lang-toggle" type="button" aria-label="言語を切りかえる / Switch language">
+    <span data-ja>English</span><span data-en>日本語</span>
+  </button>
+
+  <div class="hero-title">
+    <img class="hero-mark" src="img/studio-mark.png" alt="" width="512" height="512">
+    <p class="hero-kicker"><span data-ja>ドット絵の ゲームを つくる 小さな スタジオ</span><span data-en>A tiny studio making pixel-art games</span></p>
+    <h1>OwriYorino's<br>Digital Studio</h1>
+  </div>
+
+  <!-- 下町の影絵（SVG・ドット風） -->
+  <svg class="skyline" viewBox="0 0 320 60" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+    <g fill="#141a33">
+      <rect x="0" y="38" width="320" height="22"/>
+      <rect x="4" y="30" width="18" height="10"/><polygon points="2,30 13,23 24,30"/>
+      <rect x="26" y="26" width="10" height="14"/><rect x="38" y="33" width="20" height="7"/><polygon points="36,33 48,26 60,33"/>
+      <rect x="64" y="14" width="2" height="26"/><rect x="60" y="16" width="10" height="1"/>
+      <rect x="72" y="22" width="14" height="18"/><rect x="88" y="30" width="16" height="10"/><polygon points="86,30 96,24 106,30"/>
+      <rect x="110" y="18" width="10" height="22"/><rect x="122" y="28" width="22" height="12"/>
+      <rect x="148" y="12" width="2" height="28"/><rect x="144" y="14" width="10" height="1"/>
+      <rect x="156" y="30" width="18" height="10"/><polygon points="154,30 165,23 176,30"/>
+      <rect x="180" y="20" width="12" height="20"/>
+      <!-- 鉄橋 -->
+      <rect x="196" y="30" width="124" height="3"/>
+      <rect x="206" y="33" width="4" height="7"/><rect x="236" y="33" width="4" height="7"/><rect x="266" y="33" width="4" height="7"/><rect x="296" y="33" width="4" height="7"/>
+      <rect x="214" y="25" width="30" height="5"/><rect x="246" y="25" width="30" height="5"/>
+      <rect x="300" y="4" width="3" height="26"/>
+    </g>
+    <g fill="#f6c560">
+      <rect x="9" y="33" width="2" height="2"/><rect x="29" y="29" width="2" height="2"/><rect x="76" y="26" width="2" height="2"/>
+      <rect x="80" y="32" width="2" height="2"/><rect x="113" y="22" width="2" height="2"/><rect x="128" y="32" width="2" height="2"/>
+      <rect x="160" y="33" width="2" height="2"/><rect x="184" y="24" width="2" height="2"/><rect x="184" y="31" width="2" height="2"/>
+      <rect x="218" y="27" width="2" height="1"/><rect x="224" y="27" width="2" height="1"/><rect x="230" y="27" width="2" height="1"/>
+      <rect x="250" y="27" width="2" height="1"/><rect x="256" y="27" width="2" height="1"/><rect x="262" y="27" width="2" height="1"/>
+    </g>
+    <rect x="300" y="4" width="3" height="3" fill="#c94040"/>
+  </svg>
+
+  <!-- のれん（ナビ） -->
+  <nav class="noren" aria-label="ページ内のリンク">
+    <div class="noren-rod" aria-hidden="true"></div>
+    <a href="#works"><span class="mon">作</span><span data-ja>さくひん</span><span data-en>Works</span></a>
+    <a href="#news"><span class="mon">知</span><span data-ja>おしらせ</span><span data-en>News</span></a>
+    <a href="#sns"><span class="mon">縁</span><span data-ja>SNS</span><span data-en>Social</span></a>
+    <a href="#contact"><span class="mon">文</span><span data-ja>といあわせ</span><span data-en>Contact</span></a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 作品 ============ -->
+<section id="works" class="section">
+  <h2 class="plate"><span data-ja>さくひん</span><span data-en>Works</span></h2>
+
+  <article class="work window">
+    <img class="work-banner" src="img/senju-banner.png" alt="千住物語 Senju Monogatari" width="1500" height="500">
+
+    <div class="work-head">
+      <img class="work-icon" src="img/senju-icon.png" alt="" width="96" height="96">
+      <div>
+        <h3><span data-ja>千住物語</span><span data-en>Senju Monogatari</span></h3>
+        <p class="genre"><span data-ja>ローグライトRPG ／ 制作中</span><span data-en>Roguelite RPG / In development</span></p>
+      </div>
+    </div>
+
+    <p class="lead">
+      <span data-ja>あの日の冒険を、もう一度。<br>平成初期の 東京・千住を 舞台に、100人の ともだちと 冒険する ローグライトRPG です。ファミコンの ころの JRPG の なつかしさと、いまの 遊びやすさを あわせました。</span>
+      <span data-en>Relive the adventures of those days.<br>A roguelite RPG where you run around the old streets of Senju, Tokyo in the early Heisei era with 100 friends. It blends the nostalgia of classic 8-bit-era JRPGs with modern, easy-to-pick-up play.</span>
+    </p>
+
+    <ul class="features">
+      <li><span data-ja>100人の ともだち、それぞれの とくぎと たからもの</span><span data-en>100 friends, each with their own skills and treasures</span></li>
+      <li><span data-ja>分かれ道で 変わる 出会いと できごと</span><span data-en>Branching paths full of encounters and events</span></li>
+      <li><span data-ja>ひっさつや 道具を 組み合わせる パーティづくり</span><span data-en>Build your party by combining special moves and items</span></li>
+      <li><span data-ja>どこか 懐かしく、ちょっと 不思議な ドット絵の 世界</span><span data-en>A nostalgic, slightly mysterious pixel-art world</span></li>
+    </ul>
+
+    <div class="shots">
+      <figure><img src="img/shot-field.png" alt="" loading="lazy" width="1440" height="810"><figcaption><span data-ja>かわらで みちを えらぶ</span><span data-en>Choosing a path by the river</span></figcaption></figure>
+      <figure><img src="img/shot-battle.png" alt="" loading="lazy" width="1440" height="810"><figcaption><span data-ja>よるの たたかい</span><span data-en>A night battle</span></figcaption></figure>
+      <figure><img src="img/shot-map.png" alt="" loading="lazy" width="1440" height="810"><figcaption><span data-ja>ちずで さきを よむ</span><span data-en>Plan ahead on the map</span></figcaption></figure>
+    </div>
+
+    <h4><span data-ja>■ 遊べる ところ</span><span data-en>■ Platforms</span></h4>
+    <ul class="platforms">
+      <li><span class="tag">PC</span><span data-ja>Steam（早期アクセス）準備中</span><span data-en>Steam (Early Access) — coming soon</span></li>
+      <li><span class="tag">iPhone</span><span data-ja>2026年末〜2027年初め 予定</span><span data-en>Planned for late 2026 to early 2027</span></li>
+    </ul>
+
+    <h4><span data-ja>■ オマージュ</span><span data-en>■ Homage</span></h4>
+    <p>
+      <span data-ja>『スクウェアのトム・ソーヤ』と『Slay the Spire』への オマージュ作品です。<br><small>（どちらの 公式とも 関係は ありません）</small></span>
+      <span data-en>An homage to "Square's Tom Sawyer" and "Slay the Spire."<br><small>(Not affiliated with or endorsed by either.)</small></span>
+    </p>
+
+    <h4><span data-ja>■ つくりかた</span><span data-en>■ How it was made</span></h4>
+    <p>
+      <span data-ja>Claude（Anthropic）・Codex（OpenAI）・SUNO を つかって つくりました。</span>
+      <span data-en>Made with Claude (Anthropic), Codex (OpenAI) and SUNO.</span>
+    </p>
+    <ul class="made">
+      <li><span data-ja>プログラムと 文章の 下書き：Claude・Codex</span><span data-en>Code and draft text: Claude and Codex</span></li>
+      <li><span data-ja>キャラクター・敵・背景などの 絵：開発者の 指示で 画像生成AIを つかい、ドット絵として 手直し</span><span data-en>Character, enemy and background art: created with image-generation AI under the developer's direction, then reworked as pixel art</span></li>
+      <li><span data-ja>音楽：開発者が SUNO で 制作</span><span data-en>Music: made by the developer with SUNO</span></li>
+    </ul>
+    <p><small><span data-ja>ゲームの なかで AI が その場で 文や 絵を つくる 機能は ありません。</span><span data-en>The game has no feature that generates text or images with AI while you play.</span></small></p>
+
+    <h4><span data-ja>■ 実況・配信・動画</span><span data-en>■ Let's plays, streams and videos</span></h4>
+    <p>
+      <span data-ja>実況・配信・動画の 投稿は 大歓迎です。許可は いりません。収益化も OK です。</span>
+      <span data-en>Let's plays, streams and videos are very welcome. No permission needed, and monetization is OK.</span>
+    </p>
+  </article>
+</section>
+
+<!-- ============ おしらせ ============
+  あたらしい おしらせは <ol> の いちばん 上に <li> を 1つ たす。日本語と 英語を セットで。
+-->
+<section id="news" class="section">
+  <h2 class="plate"><span data-ja>おしらせ</span><span data-en>News</span></h2>
+  <ol class="news window">
+    <li>
+      <time datetime="2026-12-02">2026.12.02</time>
+      <p><span data-ja>スタジオの ホームページを ひらきました。</span><span data-en>Our studio website is now open.</span></p>
+    </li>
+    <li>
+      <time datetime="2026-12-01">2026.12.01</time>
+      <p><span data-ja>『千住物語』の あたらしい CM 4本を X と TikTok で 公開しました（日本語・英語）。</span><span data-en>Four new "Senju Monogatari" trailers are up on X and TikTok (Japanese and English).</span></p>
+    </li>
+    <li>
+      <time datetime="2026-11-05">2026.11.05</time>
+      <p><span data-ja>『千住物語』の X アカウント @senjumonogatari を はじめました。</span><span data-en>The "Senju Monogatari" X account @senjumonogatari is live.</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ SNS ============ -->
+<section id="sns" class="section">
+  <h2 class="plate"><span data-ja>SNS</span><span data-en>Social</span></h2>
+  <div class="sns">
+    <a class="window sns-card" href="https://x.com/senjumonogatari" target="_blank" rel="noopener">
+      <span class="sns-name">X</span>
+      <span>@senjumonogatari</span>
+      <small><span data-ja>制作の ようすと CM</span><span data-en>Dev updates and trailers</span></small>
+    </a>
+    <a class="window sns-card" href="https://www.tiktok.com/@user2997308527353" target="_blank" rel="noopener">
+      <span class="sns-name">TikTok</span>
+      <span><span data-ja>千住物語</span><span data-en>Senju Monogatari</span></span>
+      <small><span data-ja>CM と 遊んでいる ところ</span><span data-en>Trailers and gameplay</span></small>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 問い合わせ ============ -->
+<section id="contact" class="section">
+  <h2 class="plate"><span data-ja>といあわせ</span><span data-en>Contact</span></h2>
+  <div class="window contact">
+    <p>
+      <span data-ja>お仕事・取材・実況や 配信の ご相談などは、メールか X の DM で どうぞ。</span>
+      <span data-en>For business, press, or streaming inquiries, please reach us by email or X DM.</span>
+    </p>
+    <p class="mail">
+      <!-- アドレスは main.js が組み立てる（自動収集よけ）。JSが動かないときは下の文字が出る -->
+      <a id="mail-link" href="#contact">senjumonogatari [at] gmail.com</a>
+    </p>
+    <p class="cursor-line">▶ <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">X @senjumonogatari</a></p>
+  </div>
+</section>
+
+<!-- ============ つくっている人 ============ -->
+<section id="about" class="section">
+  <h2 class="plate"><span data-ja>つくっている ひと</span><span data-en>About</span></h2>
+  <div class="window about">
+    <p>
+      <span data-ja><strong>依乃王里（Owri Yorino）</strong>。ふだんは 役者として 活動しています。ゲームづくりは Claude・Codex と いっしょに。</span>
+      <span data-en><strong>Owri Yorino</strong> — an actor who also makes games, together with Claude and Codex.</span>
+    </p>
+    <!-- 個人HPを公開したら、下の href を そのURLに して hidden を 消す -->
+    <p class="cursor-line" hidden>▶ <a id="personal-site" href="#"><span data-ja>依乃王里 公式サイト（出演作品）</span><span data-en>Owri Yorino official site (filmography)</span></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <img class="footer-mark" src="img/studio-mark.png" alt="" width="512" height="512">
+  <p>© 2026 OwriYorino's Digital Studio</p>
+  <p><small><span data-ja>『スクウェアのトム・ソーヤ』『Slay the Spire』は それぞれの 権利者の 作品です。当スタジオは どちらの 公式とも 関係ありません。</span><span data-en>"Square's Tom Sawyer" and "Slay the Spire" belong to their respective owners. This studio is not affiliated with either.</span></small></p>
+  <p><small>Font: DotGothic16 (SIL Open Font License 1.1)</small></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
