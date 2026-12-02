@@ -420,6 +420,19 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
 .genre { margin: 0; color: var(--muted); }
 .work h4 { margin: 26px 22px 6px; font-weight: 400; color: var(--gold-hi); font-size: 18px; }
 .work p { margin-top: 8px; margin-bottom: 8px; }
+.catchcopy {
+  text-align: center;
+  font-size: clamp(15px, 4.2vw, 30px);
+  line-height: 1.65;
+  letter-spacing: .05em;
+  color: var(--paper);
+  margin-top: 26px !important;
+  margin-bottom: 4px !important;
+  text-shadow: 2px 2px 0 var(--ai-deep);
+}
+.catchcopy .catch-line { display: block; }
+.catchcopy .catch-stanza { display: block; }
+.catchcopy .catch-stanza + .catch-stanza { margin-top: .9em; }
 .lead { font-size: 17px; margin-top: 14px !important; }
 
 .features, .made, .platforms { list-style: none; padding: 0; }
@@ -616,6 +629,11 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
         <p class="genre"><span data-ja>ローグライトRPG ／ 制作中</span><span data-en>Roguelite RPG / In development</span></p>
       </div>
     </div>
+
+    <p class="catchcopy">
+      <span data-ja><span class="catch-stanza"><span class="catch-line">かわにはさまれたまちは、</span><span class="catch-line">あのころ、ぼくらのせかいだった。</span></span><span class="catch-stanza"><span class="catch-line">さいきょうだったぼくたちだけの、</span><span class="catch-line">だれもしらない、ぼうけん。</span></span></span>
+      <span data-en><span class="catch-stanza"><span class="catch-line">The town between the rivers was,</span><span class="catch-line">back then, our whole world.</span></span><span class="catch-stanza"><span class="catch-line">It was the greatest adventure we ever had —</span><span class="catch-line">one that nobody else knew.</span></span></span>
+    </p>
 
     <p class="lead">
       <span data-ja>あの日の冒険を、もう一度。<br>平成初期の 東京・千住を 舞台に、100人の ともだちと 冒険する ローグライトRPG です。ファミコンの ころの JRPG の なつかしさと、いまの 遊びやすさを あわせました。</span>
