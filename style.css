@@ -122,6 +122,21 @@ html[data-lang="en"] [data-ja] { display: none !important; }
   transform-origin: top center;
   transition: transform .2s steps(3);
 }
+/* ひらいた とき 風に ゆれて、だんだん おさまって とまる */
+.noren a { animation: noren-wind 2.8s cubic-bezier(.35,.05,.4,1) .3s 1 backwards; }
+.noren a:nth-child(3) { animation-delay: .38s; }
+.noren a:nth-child(4) { animation-delay: .46s; }
+.noren a:nth-child(5) { animation-delay: .54s; }
+@keyframes noren-wind {
+  0%   { transform: rotate(0) skewX(0); }
+  10%  { transform: rotate(7deg)    skewX(-7deg); }
+  24%  { transform: rotate(-4.5deg) skewX(4deg); }
+  38%  { transform: rotate(3.5deg)  skewX(-3deg); }
+  52%  { transform: rotate(-2deg)   skewX(1.8deg); }
+  66%  { transform: rotate(1.2deg)  skewX(-1deg); }
+  80%  { transform: rotate(-.5deg)  skewX(.4deg); }
+  100% { transform: rotate(0) skewX(0); }
+}
 .noren a:nth-child(3) { background: #7a2424; }
 .noren a:nth-child(5) { background: #7a2424; }
 .noren a:hover, .noren a:focus-visible { transform: rotate(-2deg) translateY(2px); color: var(--white); }
@@ -231,6 +246,6 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star { animation: none; }
+  .star, .noren a { animation: none; }
   .noren a, .sns-card { transition: none; }
 }
