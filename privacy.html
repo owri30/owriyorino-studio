@@ -13,29 +13,40 @@
 <link rel="stylesheet" href="doc.css">
 </head>
 <body>
-<!-- 2026-12-05 Claude：App Store に だす ための プライバシーポリシー（ユーザー「のせて」）。中身は APPSTORE_PREP_2026-12-05.md 3-2・ranking-server/schema.sql と そろえる -->
+<!-- 2026-12-05 Claude：App Store に だす ための プライバシーポリシー（ユーザー「のせて」）。中身は APPSTORE_PREP_2026-12-05.md 3-2・ranking-server（schema.sql・src/index.js）・godot/scripts/ranking_client.gd と そろえる。10ことば・のこす 期間と 消しかたを 追加（2026-12-15） -->
 <header class="doc-head">
   <a class="doc-home" href="./"><span data-ja>◀ ホームへ</span><span data-en>◀ Home</span></a>
-  <button class="lang-toggle doc-lang" type="button" aria-label="言語を切りかえる / Switch language">
-    <span data-ja>English</span><span data-en>日本語</span>
-  </button>
+  <select class="doc-lang doc-select" aria-label="Language / 言語">
+    <option value="ja">日本語</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="pt-BR">Português (Brasil)</option>
+    <option value="fr">Français</option>
+    <option value="it">Italiano</option>
+    <option value="hu">Magyar</option>
+    <option value="ru">Русский</option>
+    <option value="zh-CN">简体中文</option>
+    <option value="ko">한국어</option>
+  </select>
 </header>
 
 <main class="doc">
-  <h1 class="plate"><span data-ja>プライバシーポリシー</span><span data-en>Privacy Policy</span></h1>
+  <h1 class="plate"><span data-doc="ja" lang="ja">プライバシーポリシー</span><span data-doc="en" lang="en">Privacy Policy</span><span data-doc="es" lang="es">Política de privacidad</span><span data-doc="pt-BR" lang="pt-BR">Política de Privacidade</span><span data-doc="fr" lang="fr">Politique de confidentialité</span><span data-doc="it" lang="it">Informativa sulla privacy</span><span data-doc="hu" lang="hu">Adatvédelmi tájékoztató</span><span data-doc="ru" lang="ru">Политика конфиденциальности</span><span data-doc="zh-CN" lang="zh-CN">隐私政策</span><span data-doc="ko" lang="ko">개인정보 처리방침</span></h1>
 
   <div class="window">
     <!-- ============ 日本語 ============ -->
-    <div data-ja>
+    <div data-doc="ja" lang="ja">
       <p>OwriYorino's Digital Studio（依乃王里。以下「当スタジオ」）は、ゲーム『千住物語』（iPhone版・PC版。以下「本ゲーム」）で扱う情報について、次のとおり定めます。</p>
 
       <h2>1. 収集する情報</h2>
-      <p>本ゲームがインターネットに接続するのは、<strong>デイリーランキング</strong>を利用するときだけです。その際、次の情報を当スタジオのランキングサーバーに送信します。</p>
+      <p>本ゲームが情報を送信するのは、<strong>デイリーランキング</strong>を利用するときだけです（ランキングの画面を開いたとき、デイリーの冒険を終えたとき）。その際、次の情報を当スタジオのランキングサーバーに保存します。</p>
       <ul>
         <li>サーバーが発行する番号と認証用の文字列（スコアの持ち主を区別するためのもので、お名前や端末とは結びつきません）</li>
         <li>ランキングに表示される名前（ゲームが用意した言葉の組み合わせ。自由な文字は入力できません）</li>
-        <li>その日のスコアとプレイ内容（進んだマス・ターン数・倒した数・難易度など）</li>
+        <li>その日のスコア、クリアしたかどうか、難易度、ターン数、勝った回数</li>
+        <li>記録した日時</li>
       </ul>
+      <p>このうち、番号・名前・スコア・順位・クリアしたかどうかは、ランキングを見るすべての人に表示されます。</p>
       <p>氏名・メールアドレス・電話番号・位置情報・連絡先・写真・広告識別子などは<strong>収集しません</strong>。ランキングの記録にIPアドレスは保存しません。</p>
 
       <h2>2. 利用目的</h2>
@@ -46,10 +57,11 @@
       <p>ランキングサーバーは Cloudflare, Inc. のサービス上で動作しています。通信を届けるために必要な範囲で、Cloudflare が通信を取り扱います。</p>
 
       <h2>4. セーブデータ</h2>
-      <p>セーブデータや設定は、お使いの端末内にのみ保存されます。Steam版でクラウドセーブを利用する場合は、Valve社のSteamの仕組みで保存されます。</p>
+      <p>セーブデータや設定は、お使いの端末内に保存され、当スタジオには送信されません。端末のバックアップを利用している場合は、その仕組みで保存されることがあります。Steam版でクラウドセーブを利用する場合は、Valve社のSteamの仕組みで保存されます。</p>
 
-      <h2>5. 記録の削除</h2>
-      <p>ランキングの記録の削除をご希望の場合は、ランキングに表示されている番号と名前を添えて、下記の連絡先までご連絡ください。</p>
+      <h2>5. 保存期間と削除</h2>
+      <p>ランキングの記録は、ランキングを続けているあいだ保存し、ランキングを終了するときに削除します。</p>
+      <p>途中で削除をご希望の場合は、ランキングに表示されている番号と名前、遊んだ日を添えて、下記の連絡先までご連絡ください。確認のうえ削除します。デイリーランキングを使わなければ、情報は送信されません。</p>
 
       <h2>6. お子さまの情報</h2>
       <p>本ゲームはお子さまも遊べるゲームです。年齢にかかわらず、個人を特定できる情報は収集しません。</p>
@@ -62,20 +74,22 @@
       メール：<a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
       X：<a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
 
-      <p class="doc-date">制定：2026年12月5日</p>
+      <p class="doc-date">制定：2026年12月5日／改定：2026年12月15日</p>
     </div>
 
     <!-- ============ English ============ -->
-    <div data-en>
+    <div data-doc="en" lang="en">
       <p>OwriYorino's Digital Studio (Owri Yorino, "we") explains here how the game "Senju Monogatari" (iPhone and PC, the "Game") handles information.</p>
 
       <h2>1. Information we collect</h2>
-      <p>The Game connects to the internet only when you use the <strong>Daily Ranking</strong>. At that time it sends the following to our ranking server:</p>
+      <p>The Game sends information only when you use the <strong>Daily Ranking</strong> (when you open the ranking screen or finish a daily adventure). Our ranking server then stores the following:</p>
       <ul>
         <li>A number and a secret token issued by the server (used to tell whose score is whose; not tied to your name or device)</li>
         <li>Your ranking name (a combination of words prepared by the Game; free text cannot be entered)</li>
-        <li>That day's score and play details (spaces advanced, turns, enemies defeated, difficulty, etc.)</li>
+        <li>That day's score, whether you cleared the game, difficulty, number of turns, and number of wins</li>
+        <li>The date and time of the record</li>
       </ul>
+      <p>Of these, your number, name, score, rank, and whether you cleared the game are visible to everyone who views the ranking.</p>
       <p>We do <strong>not</strong> collect your name, email address, phone number, location, contacts, photos, or advertising identifiers. IP addresses are not stored in the ranking records.</p>
 
       <h2>2. How we use it</h2>
@@ -86,10 +100,11 @@
       <p>The ranking server runs on Cloudflare, Inc. Cloudflare handles network traffic only as needed to deliver it.</p>
 
       <h2>4. Save data</h2>
-      <p>Your saves and settings are stored only on your device. On Steam, cloud saves (if used) are stored through Valve's Steam service.</p>
+      <p>Your saves and settings are stored on your device and are not sent to us. If you use device backups, they may be included there. On Steam, cloud saves (if used) are stored through Valve's Steam service.</p>
 
-      <h2>5. Deleting your records</h2>
-      <p>To delete your ranking records, contact us below with the number and name shown on the ranking.</p>
+      <h2>5. Retention and deletion</h2>
+      <p>We keep ranking records for as long as we run the ranking, and delete them when the ranking ends.</p>
+      <p>To have your records deleted sooner, contact us below with the number and name shown on the ranking and the date you played. We will check and delete them. If you do not use the Daily Ranking, no information is sent.</p>
 
       <h2>6. Children</h2>
       <p>The Game can be played by children. We do not collect information that identifies anyone, regardless of age.</p>
@@ -102,7 +117,351 @@
       Email: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
       X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
 
-      <p class="doc-date">Effective: December 5, 2026</p>
+      <p class="doc-date">Effective: December 5, 2026 / Updated: December 15, 2026</p>
+    </div>
+
+    <!-- ============ Español ============ -->
+    <div data-doc="es" lang="es">
+      <p>OwriYorino's Digital Studio (Owri Yorino, «nosotros») explica aquí cómo trata la información el juego «Senju Monogatari» (iPhone y PC, el «Juego»).</p>
+
+      <h2>1. Información que recopilamos</h2>
+      <p>El Juego envía información solo cuando usas la <strong>Clasificación diaria</strong> (al abrir la pantalla de clasificación o al terminar una aventura diaria). Nuestro servidor guarda entonces lo siguiente:</p>
+      <ul>
+        <li>Un número y una clave secreta emitidos por el servidor (para distinguir de quién es cada puntuación; no están vinculados a tu nombre ni a tu dispositivo)</li>
+        <li>Tu nombre en la clasificación (una combinación de palabras preparadas por el Juego; no se puede escribir texto libre)</li>
+        <li>La puntuación del día, si completaste el juego, la dificultad, el número de turnos y el número de victorias</li>
+        <li>La fecha y la hora del registro</li>
+      </ul>
+      <p>De estos datos, tu número, nombre, puntuación, puesto y si completaste el juego son visibles para todas las personas que consultan la clasificación.</p>
+      <p><strong>No</strong> recopilamos tu nombre real, correo electrónico, teléfono, ubicación, contactos, fotos ni identificadores publicitarios. Las direcciones IP no se guardan en los registros de la clasificación.</p>
+
+      <h2>2. Para qué la usamos</h2>
+      <p>Usamos esta información solo para mostrar la clasificación y comprobar puntuaciones sospechosas (trampas).</p>
+
+      <h2>3. Cesión a terceros</h2>
+      <p>No la compartimos con otras personas o empresas, salvo que lo exija la ley. El Juego no usa servicios de publicidad ni de análisis.</p>
+      <p>El servidor de la clasificación funciona con los servicios de Cloudflare, Inc. Cloudflare trata el tráfico de red solo en la medida necesaria para transmitirlo.</p>
+
+      <h2>4. Datos guardados</h2>
+      <p>Tus partidas y ajustes se guardan en tu dispositivo y no se nos envían. Si usas copias de seguridad del dispositivo, pueden incluirse en ellas. En Steam, los guardados en la nube (si los usas) se almacenan mediante el servicio Steam de Valve.</p>
+
+      <h2>5. Conservación y eliminación</h2>
+      <p>Conservamos los registros mientras la clasificación esté en funcionamiento y los eliminamos cuando termine.</p>
+      <p>Si quieres que eliminemos antes tus registros, escríbenos a los contactos de abajo con el número y el nombre que aparecen en la clasificación y la fecha en que jugaste. Los comprobaremos y los eliminaremos. Si no usas la Clasificación diaria, no se envía ninguna información.</p>
+
+      <h2>6. Menores</h2>
+      <p>El Juego es apto para niños. No recopilamos información que identifique a nadie, sea cual sea su edad.</p>
+
+      <h2>7. Cambios</h2>
+      <p>Si esta política cambia, publicaremos la actualización en esta página.</p>
+
+      <h2>8. Contacto</h2>
+      <p>OwriYorino's Digital Studio<br>
+      Correo: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">En vigor: 5 de diciembre de 2026 / Actualizada: 15 de diciembre de 2026</p>
+    </div>
+
+    <!-- ============ Português (Brasil) ============ -->
+    <div data-doc="pt-BR" lang="pt-BR">
+      <p>O OwriYorino's Digital Studio (Owri Yorino, "nós") explica aqui como o jogo "Senju Monogatari" (iPhone e PC, o "Jogo") trata as informações.</p>
+
+      <h2>1. Informações que coletamos</h2>
+      <p>O Jogo envia informações somente quando você usa o <strong>Ranking Diário</strong> (ao abrir a tela do ranking ou terminar uma aventura diária). Nosso servidor então armazena o seguinte:</p>
+      <ul>
+        <li>Um número e uma chave secreta emitidos pelo servidor (para saber de quem é cada pontuação; não são vinculados ao seu nome nem ao seu aparelho)</li>
+        <li>Seu nome no ranking (uma combinação de palavras preparadas pelo Jogo; não é possível digitar texto livre)</li>
+        <li>A pontuação do dia, se você zerou o jogo, a dificuldade, o número de turnos e o número de vitórias</li>
+        <li>A data e a hora do registro</li>
+      </ul>
+      <p>Desses dados, seu número, nome, pontuação, posição e se você zerou o jogo ficam visíveis para todos que veem o ranking.</p>
+      <p><strong>Não</strong> coletamos seu nome verdadeiro, e-mail, telefone, localização, contatos, fotos nem identificadores de publicidade. Endereços IP não são armazenados nos registros do ranking.</p>
+
+      <h2>2. Como usamos</h2>
+      <p>Usamos essas informações apenas para mostrar o ranking e verificar pontuações suspeitas (trapaças).</p>
+
+      <h2>3. Compartilhamento</h2>
+      <p>Não compartilhamos com outras pessoas ou empresas, exceto quando exigido por lei. O Jogo não usa serviços de publicidade nem de análise.</p>
+      <p>O servidor do ranking funciona nos serviços da Cloudflare, Inc. A Cloudflare trata o tráfego de rede apenas no necessário para entregá-lo.</p>
+
+      <h2>4. Dados salvos</h2>
+      <p>Seus jogos salvos e ajustes ficam no seu aparelho e não são enviados para nós. Se você usa backups do aparelho, eles podem ser incluídos. Na Steam, os salvamentos na nuvem (se usados) ficam no serviço Steam da Valve.</p>
+
+      <h2>5. Retenção e exclusão</h2>
+      <p>Mantemos os registros enquanto o ranking estiver em funcionamento e os excluímos quando ele for encerrado.</p>
+      <p>Para excluir seus registros antes disso, fale conosco pelos contatos abaixo informando o número e o nome mostrados no ranking e a data em que jogou. Vamos verificar e excluir. Se você não usar o Ranking Diário, nenhuma informação será enviada.</p>
+
+      <h2>6. Crianças</h2>
+      <p>O Jogo pode ser jogado por crianças. Não coletamos informações que identifiquem ninguém, seja qual for a idade.</p>
+
+      <h2>7. Alterações</h2>
+      <p>Se esta política mudar, publicaremos a atualização nesta página.</p>
+
+      <h2>8. Contato</h2>
+      <p>OwriYorino's Digital Studio<br>
+      E-mail: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">Em vigor: 5 de dezembro de 2026 / Atualizada: 15 de dezembro de 2026</p>
+    </div>
+
+    <!-- ============ Français ============ -->
+    <div data-doc="fr" lang="fr">
+      <p>OwriYorino's Digital Studio (Owri Yorino, « nous ») explique ici comment le jeu « Senju Monogatari » (iPhone et PC, le « Jeu ») traite les informations.</p>
+
+      <h2>1. Informations collectées</h2>
+      <p>Le Jeu n'envoie des informations que lorsque vous utilisez le <strong>classement quotidien</strong> (en ouvrant l'écran du classement ou en terminant une aventure du jour). Notre serveur enregistre alors :</p>
+      <ul>
+        <li>Un numéro et une clé secrète attribués par le serveur (pour savoir à qui appartient chaque score ; ils ne sont liés ni à votre nom ni à votre appareil)</li>
+        <li>Votre nom dans le classement (une combinaison de mots préparés par le Jeu ; aucun texte libre ne peut être saisi)</li>
+        <li>Le score du jour, si vous avez terminé le jeu, la difficulté, le nombre de tours et le nombre de victoires</li>
+        <li>La date et l'heure de l'enregistrement</li>
+      </ul>
+      <p>Parmi ces données, votre numéro, nom, score, rang et le fait d'avoir terminé le jeu sont visibles par toutes les personnes qui consultent le classement.</p>
+      <p>Nous ne collectons <strong>pas</strong> votre vrai nom, e-mail, numéro de téléphone, position, contacts, photos ni identifiants publicitaires. Les adresses IP ne sont pas conservées dans les données du classement.</p>
+
+      <h2>2. Utilisation</h2>
+      <p>Ces informations servent uniquement à afficher le classement et à vérifier les scores suspects (triche).</p>
+
+      <h2>3. Partage</h2>
+      <p>Nous ne les communiquons à aucune autre personne ou entreprise, sauf si la loi l'exige. Le Jeu n'utilise aucun service de publicité ni d'analyse.</p>
+      <p>Le serveur du classement fonctionne sur les services de Cloudflare, Inc., qui ne traite le trafic réseau que dans la mesure nécessaire à son acheminement.</p>
+
+      <h2>4. Sauvegardes</h2>
+      <p>Vos parties et réglages sont enregistrés sur votre appareil et ne nous sont pas envoyés. Si vous utilisez les sauvegardes de l'appareil, ils peuvent y figurer. Sur Steam, les sauvegardes dans le cloud (si vous les utilisez) passent par le service Steam de Valve.</p>
+
+      <h2>5. Conservation et suppression</h2>
+      <p>Nous conservons les données du classement tant que celui-ci fonctionne, et les supprimons lorsqu'il prend fin.</p>
+      <p>Pour les faire supprimer plus tôt, contactez-nous ci-dessous en indiquant le numéro et le nom affichés dans le classement ainsi que la date de la partie. Nous vérifierons puis les supprimerons. Si vous n'utilisez pas le classement quotidien, aucune information n'est envoyée.</p>
+
+      <h2>6. Enfants</h2>
+      <p>Le Jeu convient aux enfants. Nous ne collectons aucune information permettant d'identifier une personne, quel que soit son âge.</p>
+
+      <h2>7. Modifications</h2>
+      <p>Si cette politique change, la mise à jour sera publiée sur cette page.</p>
+
+      <h2>8. Contact</h2>
+      <p>OwriYorino's Digital Studio<br>
+      E-mail : <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X : <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">En vigueur : 5 décembre 2026 / Mise à jour : 15 décembre 2026</p>
+    </div>
+
+    <!-- ============ Italiano ============ -->
+    <div data-doc="it" lang="it">
+      <p>OwriYorino's Digital Studio (Owri Yorino, "noi") spiega qui come il gioco "Senju Monogatari" (iPhone e PC, il "Gioco") tratta le informazioni.</p>
+
+      <h2>1. Informazioni raccolte</h2>
+      <p>Il Gioco invia informazioni solo quando usi la <strong>Classifica giornaliera</strong> (quando apri la schermata della classifica o finisci un'avventura del giorno). Il nostro server salva quanto segue:</p>
+      <ul>
+        <li>Un numero e una chiave segreta assegnati dal server (per distinguere di chi è ogni punteggio; non sono collegati al tuo nome né al tuo dispositivo)</li>
+        <li>Il tuo nome in classifica (una combinazione di parole preparate dal Gioco; non si può inserire testo libero)</li>
+        <li>Il punteggio del giorno, se hai completato il gioco, la difficoltà, il numero di turni e il numero di vittorie</li>
+        <li>La data e l'ora della registrazione</li>
+      </ul>
+      <p>Di questi dati, numero, nome, punteggio, posizione e completamento del gioco sono visibili a chiunque guardi la classifica.</p>
+      <p><strong>Non</strong> raccogliamo il tuo vero nome, e-mail, numero di telefono, posizione, contatti, foto o identificatori pubblicitari. Gli indirizzi IP non vengono salvati nei dati della classifica.</p>
+
+      <h2>2. Come le usiamo</h2>
+      <p>Usiamo queste informazioni solo per mostrare la classifica e controllare i punteggi sospetti (imbrogli).</p>
+
+      <h2>3. Condivisione</h2>
+      <p>Non le condividiamo con altre persone o aziende, salvo obblighi di legge. Il Gioco non usa servizi di pubblicità o di analisi.</p>
+      <p>Il server della classifica funziona sui servizi di Cloudflare, Inc., che gestisce il traffico di rete solo per quanto necessario a trasmetterlo.</p>
+
+      <h2>4. Salvataggi</h2>
+      <p>Salvataggi e impostazioni restano sul tuo dispositivo e non ci vengono inviati. Se usi i backup del dispositivo, potrebbero esservi inclusi. Su Steam, i salvataggi nel cloud (se usati) sono gestiti dal servizio Steam di Valve.</p>
+
+      <h2>5. Conservazione e cancellazione</h2>
+      <p>Conserviamo i dati della classifica finché questa resta attiva e li cancelliamo quando termina.</p>
+      <p>Per farli cancellare prima, scrivici ai contatti qui sotto indicando il numero e il nome mostrati in classifica e la data in cui hai giocato. Li verificheremo e li cancelleremo. Se non usi la Classifica giornaliera, non viene inviata alcuna informazione.</p>
+
+      <h2>6. Minori</h2>
+      <p>Il Gioco è adatto anche ai bambini. Non raccogliamo informazioni che identifichino una persona, a qualsiasi età.</p>
+
+      <h2>7. Modifiche</h2>
+      <p>Se questa informativa cambia, pubblicheremo l'aggiornamento in questa pagina.</p>
+
+      <h2>8. Contatti</h2>
+      <p>OwriYorino's Digital Studio<br>
+      E-mail: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">In vigore: 5 dicembre 2026 / Aggiornata: 15 dicembre 2026</p>
+    </div>
+
+    <!-- ============ Magyar ============ -->
+    <div data-doc="hu" lang="hu">
+      <p>Az OwriYorino's Digital Studio (Owri Yorino, a továbbiakban: „mi”) itt ismerteti, hogyan kezeli az információkat a „Senju Monogatari” című játék (iPhone és PC, a továbbiakban: „Játék”).</p>
+
+      <h2>1. Gyűjtött információk</h2>
+      <p>A Játék csak akkor küld információt, ha a <strong>Napi ranglistát</strong> használod (amikor megnyitod a ranglistát, vagy befejezel egy napi kalandot). Ekkor a szerverünk a következőket tárolja:</p>
+      <ul>
+        <li>A szerver által kiadott szám és titkos azonosító (annak megkülönböztetésére, kié a pontszám; nem kapcsolódik a nevedhez vagy a készülékedhez)</li>
+        <li>A ranglistán megjelenő neved (a Játék által megadott szavak kombinációja; szabad szöveg nem írható be)</li>
+        <li>Az aznapi pontszám, hogy végigjátszottad-e a játékot, a nehézség, a körök száma és a győzelmek száma</li>
+        <li>A rögzítés dátuma és időpontja</li>
+      </ul>
+      <p>Ezek közül a számodat, a nevedet, a pontszámodat, a helyezésedet és azt, hogy végigjátszottad-e a játékot, mindenki láthatja, aki megnézi a ranglistát.</p>
+      <p><strong>Nem</strong> gyűjtjük a valódi nevedet, e-mail-címedet, telefonszámodat, tartózkodási helyedet, névjegyeidet, fotóidat vagy hirdetési azonosítóidat. A ranglista adatai között IP-címet nem tárolunk.</p>
+
+      <h2>2. Felhasználás</h2>
+      <p>Ezeket az információkat csak a ranglista megjelenítésére és a gyanús (csalással elért) pontszámok ellenőrzésére használjuk.</p>
+
+      <h2>3. Továbbítás</h2>
+      <p>Más személynek vagy cégnek nem adjuk át, kivéve, ha jogszabály kötelez rá. A Játék nem használ hirdetési vagy elemzési szolgáltatást.</p>
+      <p>A ranglista szervere a Cloudflare, Inc. szolgáltatásán működik. A Cloudflare csak a továbbításhoz szükséges mértékben kezeli a hálózati forgalmat.</p>
+
+      <h2>4. Mentések</h2>
+      <p>A mentések és beállítások a készülékeden tárolódnak, nem kapjuk meg őket. Ha készülékmentést használsz, abba bekerülhetnek. Steamen a felhőmentéseket (ha használod) a Valve Steam szolgáltatása tárolja.</p>
+
+      <h2>5. Megőrzés és törlés</h2>
+      <p>A ranglista adatait a ranglista működéséig őrizzük meg, és a megszűnésekor töröljük.</p>
+      <p>Ha korábban szeretnéd töröltetni az adataidat, írj az alábbi elérhetőségre, és add meg a ranglistán látható számot és nevet, valamint a játék napját. Ellenőrzés után töröljük őket. Ha nem használod a Napi ranglistát, semmilyen információ nem kerül elküldésre.</p>
+
+      <h2>6. Gyermekek</h2>
+      <p>A Játékkal gyerekek is játszhatnak. Életkortól függetlenül nem gyűjtünk olyan információt, amely bárkit azonosítana.</p>
+
+      <h2>7. Módosítások</h2>
+      <p>Ha ez a tájékoztató megváltozik, a frissítést ezen az oldalon tesszük közzé.</p>
+
+      <h2>8. Kapcsolat</h2>
+      <p>OwriYorino's Digital Studio<br>
+      E-mail: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">Hatályos: 2026. december 5. / Frissítve: 2026. december 15.</p>
+    </div>
+
+    <!-- ============ Русский ============ -->
+    <div data-doc="ru" lang="ru">
+      <p>OwriYorino's Digital Studio (Owri Yorino, далее — «мы») объясняет здесь, как игра «Senju Monogatari» (iPhone и ПК, далее — «Игра») обращается с информацией.</p>
+
+      <h2>1. Какую информацию мы собираем</h2>
+      <p>Игра отправляет информацию, только когда вы пользуетесь <strong>ежедневным рейтингом</strong> (открываете экран рейтинга или завершаете ежедневное приключение). Наш сервер при этом сохраняет:</p>
+      <ul>
+        <li>номер и секретный ключ, выданные сервером (чтобы различать, чей это результат; они не связаны с вашим именем или устройством);</li>
+        <li>ваше имя в рейтинге (сочетание слов, заданных Игрой; ввести свой текст нельзя);</li>
+        <li>счёт за этот день, пройдена ли игра, сложность, число ходов и число побед;</li>
+        <li>дату и время записи.</li>
+      </ul>
+      <p>Из этих данных номер, имя, счёт, место и отметка о прохождении видны всем, кто смотрит рейтинг.</p>
+      <p>Мы <strong>не</strong> собираем ваше настоящее имя, адрес электронной почты, номер телефона, местоположение, контакты, фотографии и рекламные идентификаторы. IP-адреса в записях рейтинга не хранятся.</p>
+
+      <h2>2. Как мы её используем</h2>
+      <p>Только для показа рейтинга и проверки подозрительных (нечестных) результатов.</p>
+
+      <h2>3. Передача третьим лицам</h2>
+      <p>Мы не передаём её другим лицам и компаниям, кроме случаев, предусмотренных законом. В Игре нет сервисов рекламы и аналитики.</p>
+      <p>Сервер рейтинга работает на сервисах Cloudflare, Inc. Cloudflare обрабатывает сетевой трафик только в объёме, необходимом для его доставки.</p>
+
+      <h2>4. Сохранения</h2>
+      <p>Сохранения и настройки хранятся на вашем устройстве и нам не отправляются. Если вы делаете резервные копии устройства, они могут попасть туда. В Steam облачные сохранения (если вы ими пользуетесь) хранятся через сервис Steam компании Valve.</p>
+
+      <h2>5. Хранение и удаление</h2>
+      <p>Записи рейтинга хранятся, пока работает рейтинг, и удаляются при его закрытии.</p>
+      <p>Чтобы удалить свои записи раньше, напишите нам по указанным ниже контактам и сообщите номер и имя из рейтинга, а также дату игры. Мы проверим и удалим их. Если вы не пользуетесь ежедневным рейтингом, никакая информация не отправляется.</p>
+
+      <h2>6. Дети</h2>
+      <p>В Игру могут играть дети. Мы не собираем информацию, позволяющую установить личность, независимо от возраста.</p>
+
+      <h2>7. Изменения</h2>
+      <p>Если эта политика изменится, мы опубликуем обновление на этой странице.</p>
+
+      <h2>8. Контакты</h2>
+      <p>OwriYorino's Digital Studio<br>
+      Эл. почта: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">Действует с 5 декабря 2026 г. / Обновлено 15 декабря 2026 г.</p>
+    </div>
+
+    <!-- ============ 简体中文 ============ -->
+    <div data-doc="zh-CN" lang="zh-CN">
+      <p>OwriYorino's Digital Studio（依乃王里，以下简称“本工作室”）在此说明游戏《千住物语》（Senju Monogatari，iPhone 版和 PC 版，以下简称“本游戏”）如何处理信息。</p>
+
+      <h2>1. 收集的信息</h2>
+      <p>本游戏只在您使用<strong>每日排行榜</strong>时发送信息（打开排行榜画面，或完成当天的每日冒险时）。届时，本工作室的排行榜服务器会保存以下信息：</p>
+      <ul>
+        <li>服务器发放的编号和验证用字符串（用于区分分数属于谁，与您的姓名或设备无关）</li>
+        <li>排行榜上显示的名字（由游戏准备的词语组合而成，无法输入自由文字）</li>
+        <li>当天的分数、是否通关、难度、回合数和胜利次数</li>
+        <li>记录的日期和时间</li>
+      </ul>
+      <p>其中，编号、名字、分数、名次和是否通关会显示给所有查看排行榜的人。</p>
+      <p>我们<strong>不会</strong>收集您的真实姓名、电子邮箱、电话号码、位置信息、通讯录、照片或广告标识符。排行榜记录中不保存 IP 地址。</p>
+
+      <h2>2. 使用目的</h2>
+      <p>收集的信息仅用于显示排行榜和检查可疑（作弊）分数。</p>
+
+      <h2>3. 向第三方提供</h2>
+      <p>除法律要求外，我们不会向第三方提供这些信息。本游戏不使用广告或数据分析服务。</p>
+      <p>排行榜服务器运行在 Cloudflare, Inc. 的服务上。Cloudflare 仅在传输所需的范围内处理网络通信。</p>
+
+      <h2>4. 存档数据</h2>
+      <p>存档和设置保存在您的设备上，不会发送给我们。如果您使用设备备份，它们可能会包含在备份中。在 Steam 版中使用云存档时，数据通过 Valve 的 Steam 服务保存。</p>
+
+      <h2>5. 保存期限与删除</h2>
+      <p>排行榜记录在排行榜运营期间保存，排行榜结束时删除。</p>
+      <p>如果希望提前删除，请通过下方联系方式告诉我们排行榜上显示的编号和名字以及游玩日期。我们确认后会予以删除。不使用每日排行榜时，不会发送任何信息。</p>
+
+      <h2>6. 儿童信息</h2>
+      <p>儿童也可以玩本游戏。无论年龄大小，我们都不收集可识别个人身份的信息。</p>
+
+      <h2>7. 变更</h2>
+      <p>本政策如有变更，将在本页面公布。</p>
+
+      <h2>8. 联系方式</h2>
+      <p>OwriYorino's Digital Studio<br>
+      邮箱：<a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X：<a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">制定：2026年12月5日／更新：2026年12月15日</p>
+    </div>
+
+    <!-- ============ 한국어 ============ -->
+    <div data-doc="ko" lang="ko">
+      <p>OwriYorino's Digital Studio(Owri Yorino, 이하 '스튜디오')는 게임 '센주 모노가타리'(Senju Monogatari, iPhone판·PC판, 이하 '본 게임')에서 다루는 정보에 대해 다음과 같이 안내합니다.</p>
+
+      <h2>1. 수집하는 정보</h2>
+      <p>본 게임은 <strong>데일리 랭킹</strong>을 이용할 때만 정보를 전송합니다(랭킹 화면을 열거나 데일리 모험을 마쳤을 때). 이때 스튜디오의 랭킹 서버에 다음 정보가 저장됩니다.</p>
+      <ul>
+        <li>서버가 발급하는 번호와 인증용 문자열(누구의 점수인지 구분하기 위한 것으로, 이름이나 기기와 연결되지 않습니다)</li>
+        <li>랭킹에 표시되는 이름(게임이 준비한 단어의 조합이며, 자유로운 글자는 입력할 수 없습니다)</li>
+        <li>그날의 점수, 클리어 여부, 난이도, 턴 수, 승리 횟수</li>
+        <li>기록한 날짜와 시각</li>
+      </ul>
+      <p>이 가운데 번호·이름·점수·순위·클리어 여부는 랭킹을 보는 모든 사람에게 표시됩니다.</p>
+      <p>실명·이메일 주소·전화번호·위치 정보·연락처·사진·광고 식별자 등은 <strong>수집하지 않습니다</strong>. 랭킹 기록에 IP 주소는 저장하지 않습니다.</p>
+
+      <h2>2. 이용 목적</h2>
+      <p>수집한 정보는 랭킹 표시와 부정한 점수 확인에만 이용합니다.</p>
+
+      <h2>3. 제3자 제공</h2>
+      <p>법령에 따른 경우를 제외하고 제3자에게 제공하지 않습니다. 광고나 분석 서비스는 사용하지 않습니다.</p>
+      <p>랭킹 서버는 Cloudflare, Inc.의 서비스에서 동작합니다. Cloudflare는 통신을 전달하는 데 필요한 범위에서만 통신을 처리합니다.</p>
+
+      <h2>4. 저장 데이터</h2>
+      <p>저장 데이터와 설정은 사용 중인 기기에 저장되며 스튜디오로 전송되지 않습니다. 기기 백업을 사용하는 경우 백업에 포함될 수 있습니다. Steam판에서 클라우드 저장을 이용하는 경우에는 Valve의 Steam 서비스를 통해 저장됩니다.</p>
+
+      <h2>5. 보관 기간과 삭제</h2>
+      <p>랭킹 기록은 랭킹을 운영하는 동안 보관하며, 랭킹을 종료할 때 삭제합니다.</p>
+      <p>그 전에 삭제를 원하시면 랭킹에 표시된 번호와 이름, 플레이한 날짜를 적어 아래 연락처로 알려 주세요. 확인 후 삭제합니다. 데일리 랭킹을 이용하지 않으면 정보는 전송되지 않습니다.</p>
+
+      <h2>6. 어린이의 정보</h2>
+      <p>본 게임은 어린이도 즐길 수 있는 게임입니다. 나이와 관계없이 개인을 식별할 수 있는 정보는 수집하지 않습니다.</p>
+
+      <h2>7. 변경</h2>
+      <p>본 방침을 변경하는 경우 이 페이지에서 알려 드립니다.</p>
+
+      <h2>8. 문의</h2>
+      <p>OwriYorino's Digital Studio<br>
+      이메일: <a class="mail-link" href="support.html">senjumonogatari [at] gmail.com</a><br>
+      X: <a href="https://x.com/senjumonogatari" target="_blank" rel="noopener">@senjumonogatari</a></p>
+
+      <p class="doc-date">제정: 2026년 12월 5일 / 변경: 2026년 12월 15일</p>
     </div>
   </div>
 
